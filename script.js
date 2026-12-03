@@ -18,8 +18,25 @@ async function getForecast() {
     const data = await response.json();
     console.log("DATA:",data);
 
+    results.textContent = "";
 
-}
+    const precipitationProbabilities = data.daily.precipitation_probability_max;
+    const temperatures = data.daily.temperature_2m_max;
+    const timesRaw = data.daily.time;
+    const precipitationUnits = data.daily_units.precipitation_probability_max;
+    const temperatureUnit = data.daily_units.temperature_2m_max;
+
+    const times = timesRaw.map(time=>new Date(time).toLocaleString());
+
+    for(let i = 0; i < times.length; i++){
+        const listItem = document.createElement("li");
+        listItem.className = "list-group-item";
+        listItem.textContent = `Date: ${times[i]} Temperature: ${temperatures[i]}${temperatureUnit} Chance of Precipitation: ${precipitationProbabilities[i]}${precipitationUnits}`;
+        results.appendChild(listItem);
+    }
+
+}   
+
 
 
 forecastBtn.addEventListener("click", getForecast);
