@@ -44,7 +44,7 @@ async function getForecast() {
     }catch(error){
         console.log("ERROR!ERROR!ERROR!");
         console.error(error);
-        statusText.textContent = "Couldn't get that forecast. Pick 1 to 16 days.";
+        statusText.textContent = "Something went wrong, check console!";
         return;
     }
     
